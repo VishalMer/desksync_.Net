@@ -203,7 +203,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="desksync_readme.md" />
+    <Content Include="README.md" />
     <None Include="packages.config" />
     <Content Include="Site1.Master" />
     <None Include="Web.Debug.config">
