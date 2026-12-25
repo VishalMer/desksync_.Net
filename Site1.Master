@@ -1,0 +1,183 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.Master.cs" Inherits="desksync.Site1" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeskSync – IT Helpdesk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/assets/css/variables.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/assets/css/base.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/assets/css/layout.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/assets/css/components.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/assets/css/forms.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/assets/css/tables.css") %>" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="app-shell">
+
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar__brand">
+                    <div class="sidebar__logo">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="sidebar__name">DeskSync</div>
+                        <div class="sidebar__label">IT Helpdesk</div>
+                    </div>
+                </div>
+
+                <nav class="sidebar__nav" id="sidebarNav">
+                    <span class="sidebar__section-label">Main Menu</span>
+                    <a href="<%= ResolveUrl("~/Dashboard.aspx") %>" class="nav-link">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7" rx="1" />
+                            <rect x="14" y="3" width="7" height="7" rx="1" />
+                            <rect x="3" y="14" width="7" height="7" rx="1" />
+                            <rect x="14" y="14" width="7" height="7" rx="1" />
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="<%= ResolveUrl("~/User/Tickets.aspx") %>" class="nav-link">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M15 5v2" />
+                            <path d="M15 11v2" />
+                            <path d="M15 17v2" />
+                            <path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z" />
+                        </svg>
+                        <span id="ticketsLabel">Tickets</span>
+                    </a>
+                    <a href="<%= ResolveUrl("~/User/CreateTicket.aspx") %>" class="nav-link">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="8" x2="12" y2="16" />
+                            <line x1="8" y1="12" x2="16" y2="12" />
+                        </svg>
+                        Create Ticket
+                    </a>
+                    <a href="<%= ResolveUrl("~/User/KnowledgeBase.aspx") %>" class="nav-link">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                        Knowledge Base
+                    </a>
+
+                    <asp:Panel ID="pnlAgent" runat="server">
+                        <span class="sidebar__section-label">Agent Tools</span>
+                        <a href="<%= ResolveUrl("~/Agent/AgentBoard.aspx") %>" class="nav-link">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="3" width="6" height="18" rx="1" />
+                                <rect x="9" y="3" width="6" height="18" rx="1" />
+                                <rect x="16" y="3" width="6" height="18" rx="1" />
+                            </svg>
+                            Agent Board
+  </a>
+                    </asp:Panel>
+
+                    <asp:Panel ID="pnlAdmin" runat="server">
+                        <span class="sidebar__section-label">Administration</span>
+                        <a href="<%= ResolveUrl("~/Admin/Users.aspx") %>" class="nav-link">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                            Users &amp; Teams
+  </a>
+                        <a href="<%= ResolveUrl("~/Admin/AdminSettings.aspx") %>" class="nav-link">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10 9 9 9 8 9" />
+                            </svg>
+                            SLA &amp; Orgs
+  </a>
+                    </asp:Panel>
+
+                    <span class="sidebar__section-label">Account</span>
+                    <a href="<%= ResolveUrl("~/User/Settings.aspx") %>" class="nav-link">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                        Settings
+                    </a>
+                </nav>
+
+                <div class="sidebar__footer">
+                    <asp:LinkButton ID="btnLogout" runat="server" CssClass="nav-link nav-link--logout" OnClick="btnLogout_Click" CausesValidation="false">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+                    </asp:LinkButton>
+                </div>
+            </aside>
+
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+            <div class="main-wrapper">
+                <header class="topbar" id="topbar">
+                    <div class="topbar__left">
+                        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">
+                            <svg viewBox="0 0 24 24">
+                                <line x1="3" y1="6" x2="21" y2="6" />
+                                <line x1="3" y1="12" x2="21" y2="12" />
+                                <line x1="3" y1="18" x2="21" y2="18" />
+                            </svg>
+                        </button>
+                        <div class="topbar__search">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <input type="text" placeholder="Search tickets, users..." />
+                        </div>
+                    </div>
+                    <div class="topbar__right">
+                        <a href="<%= ResolveUrl("~/User/Notifications.aspx") %>" class="topbar__icon-btn" aria-label="Notifications">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                            </svg>
+                            <div class="notification-dot"></div>
+                        </a>
+                        <div class="topbar__divider"></div>
+                        <div class="topbar__user">
+                            <a href="<%= ResolveUrl("~/User/Settings.aspx") %>" class="topbar__user" style="text-decoration: none; color: inherit;">
+                                <div class="topbar__avatar">
+                                    <asp:Label ID="lblAvatar" runat="server" Text="U"></asp:Label>
+                                </div>
+                                <div class="topbar__user-info">
+                                    <span class="topbar__user-name">
+                                        <asp:Label ID="lblUserName" runat="server" Text="User"></asp:Label></span>
+                                    <span class="topbar__user-role">
+                                        <asp:Label ID="lblUserRole" runat="server" Text="Role"></asp:Label></span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="main-content" id="mainContent">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+            </div>
+        </div>
+
+        <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+        <script src="<%= ResolveUrl("~/assets/js/app.js") %>"></script>
+        <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+    </form>
+</body>
+</html>
